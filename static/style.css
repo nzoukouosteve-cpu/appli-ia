@@ -1,0 +1,271 @@
+
+:root {
+  --fond: #f3f6f6;
+  --fond-degrade: #e3f1ee;
+  --carte: #ffffff;
+  --texte: #14211f;
+  --gris: #62716f;
+  --bord: #dbe5e3;
+  --piste: #e6eceb;
+  --principal: #0f766e;
+  --principal-fonce: #0b5d57;
+  --ok: #15803d;
+  --ok-fond: #e7f6ec;
+  --ko: #b91c1c;
+  --ko-fond: #fdecec;
+  --alerte: #92400e;
+  --alerte-fond: #fef3c7;
+  --ombre: 0 1px 2px rgba(16, 40, 36, .06), 0 8px 24px rgba(16, 40, 36, .06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #0e1514;
+    --fond-degrade: #12201e;
+    --carte: #18211f;
+    --texte: #e6efed;
+    --gris: #94a6a3;
+    --bord: #2a3836;
+    --piste: #2a3836;
+    --principal: #2dd4bf;
+    --principal-fonce: #5eead4;
+    --ok: #4ade80;
+    --ok-fond: #11281a;
+    --ko: #f87171;
+    --ko-fond: #2e1517;
+    --alerte: #fcd34d;
+    --alerte-fond: #2e2410;
+    --ombre: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .3);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  color: var(--texte);
+  background: linear-gradient(180deg, var(--fond-degrade) 0, var(--fond) 320px) no-repeat, var(--fond);
+  -webkit-font-smoothing: antialiased;
+}
+
+.barre {
+  background: var(--carte);
+  border-bottom: 1px solid var(--bord);
+}
+.barre-contenu {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  background: var(--principal);
+  filter: saturate(.9);
+}
+.marque { font-size: 1.15rem; letter-spacing: -.01em; }
+.marque strong { color: var(--principal); }
+
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 36px 20px 48px;
+}
+.intro { margin-bottom: 26px; }
+.intro h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 4vw, 2.1rem); letter-spacing: -.02em; }
+.intro p { margin: 0; max-width: 560px; color: var(--gris); line-height: 1.5; }
+
+.mise-en-page {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .mise-en-page { grid-template-columns: 1fr; }
+}
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--ombre);
+}
+.titre-carte {
+  margin: 0 0 18px;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 480px) {
+  .grille { grid-template-columns: 1fr; }
+}
+
+.champ { display: block; }
+.etiquette {
+  display: block;
+  margin-bottom: 6px;
+  font-size: .88rem;
+  font-weight: 600;
+}
+.saisie {
+  display: flex;
+  align-items: center;
+  background: var(--fond);
+  border: 1.5px solid var(--bord);
+  border-radius: 10px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.saisie:focus-within {
+  border-color: var(--principal);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--principal) 22%, transparent);
+}
+.saisie input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 0 11px 12px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--texte);
+  font: inherit;
+  font-size: 1.02rem;
+  -moz-appearance: textfield;
+}
+.saisie input::-webkit-inner-spin-button,
+.saisie input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.saisie input::placeholder { color: var(--gris); opacity: .6; }
+.unite {
+  padding: 0 12px;
+  font-size: .85rem;
+  color: var(--gris);
+}
+
+.bouton {
+  width: 100%;
+  margin-top: 22px;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--principal);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, transform .05s;
+}
+.bouton:hover { background: var(--principal-fonce); }
+.bouton:active { transform: translateY(1px); }
+.bouton:focus-visible { outline: 3px solid color-mix(in srgb, var(--principal) 40%, transparent); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { .bouton { color: #04211d; } }
+
+/* ---------- Panneau résultat ---------- */
+.panneau {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  scroll-margin-top: 16px;
+}
+.panneau .titre-carte { align-self: flex-start; }
+
+.panneau.vrai { --couleur: var(--ok); --couleur-fond: var(--ok-fond); animation: apparition .35s ease; }
+.panneau.faux { --couleur: var(--ko); --couleur-fond: var(--ko-fond); animation: apparition .35s ease; }
+@keyframes apparition { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.jauge {
+  --p: 0;
+  width: 168px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--couleur) calc(var(--p) * 1%), var(--piste) 0);
+}
+.jauge::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  background: var(--carte);
+}
+.jauge span {
+  grid-area: 1 / 1;
+  position: relative;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--couleur);
+  letter-spacing: -.02em;
+}
+
+.pastille {
+  margin: 18px 0 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--couleur-fond);
+  color: var(--couleur);
+  font-weight: 700;
+  font-size: .95rem;
+}
+.detail {
+  margin: 12px 0 0;
+  color: var(--gris);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.alerte {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--alerte-fond);
+  color: var(--alerte);
+  font-size: .88rem;
+  line-height: 1.4;
+}
+
+/* État vide (avant la première vérification) */
+.panneau.vide {
+  justify-content: center;
+  min-height: 260px;
+  border-style: dashed;
+  box-shadow: none;
+  background: transparent;
+}
+.vide-icone { font-size: 2.2rem; opacity: .7; }
+.vide-texte { margin: 10px 0 0; max-width: 200px; color: var(--gris); font-size: .92rem; line-height: 1.45; }
+@media (max-width: 800px) {
+  .panneau.vide { display: none; }
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+  padding: 18px 20px;
+  text-align: center;
+  font-size: .82rem;
+  color: var(--gris);
+  border-top: 1px solid var(--bord);
+}

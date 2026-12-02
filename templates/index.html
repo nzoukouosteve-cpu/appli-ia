@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>BilletCheck · Détecteur de faux billets</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="barre">
+  <div class="barre-contenu">
+    <span class="logo" aria-hidden="true">💶</span>
+    <span class="marque">Billet<strong>Check</strong></span>
+  </div>
+</header>
+
+<main class="page">
+  <section class="intro">
+    <h1>Ce billet est-il authentique ?</h1>
+    <p>Saisissez les six mesures du billet, en millimètres. Le modèle estime la probabilité qu'il soit vrai.</p>
+  </section>
+
+  <div class="mise-en-page">
+
+    <form class="carte" method="post" action="{{ url_for('accueil') }}#resultat">
+      <h2 class="titre-carte">Mesures du billet</h2>
+      <div class="grille">
+        {% for nom, label, exemple in champs %}
+        <label class="champ">
+          <span class="etiquette">{{ label }}</span>
+          <span class="saisie">
+            <input type="number" step="0.01" name="{{ nom }}" placeholder="{{ exemple }}"
+                   value="{{ request.form.get(nom, '') }}" required>
+            <span class="unite">mm</span>
+          </span>
+        </label>
+        {% endfor %}
+      </div>
+      <button type="submit" class="bouton">Vérifier le billet</button>
+    </form>
+
+    <aside id="resultat" class="carte panneau {% if resultat %}{{ 'vrai' if resultat[0] == 'VRAI' else 'faux' }}{% else %}vide{% endif %}">
+      {% if resultat %}
+      <h2 class="titre-carte">Résultat</h2>
+      <div class="jauge" style="--p: {{ resultat[1] }}" role="img" aria-label="Probabilité d'authenticité : {{ resultat[1] }} %">
+        <span>{{ resultat[1] | string | replace('.', ',') }} %</span>
+      </div>
+      {% set hesite = 20 < resultat[1] < 80 %}
+      <p class="pastille">
+        {% if resultat[0] == 'VRAI' %}{{ 'Probablement authentique' if hesite else 'Billet authentique' }}
+        {% else %}{{ 'Probablement suspect' if hesite else 'Billet suspect' }}{% endif %}
+      </p>
+      <p class="detail">
+        {% if resultat[0] == 'VRAI' %}
+        Les mesures correspondent à celles d'un vrai billet.
+        {% else %}
+        Les mesures s'écartent de celles d'un vrai billet.
+        {% endif %}
+        <br>Probabilité d'authenticité estimée par le modèle.
+      </p>
+      {% if hesite %}
+      <p class="alerte">⚠️ Le modèle hésite sur ce billet : une vérification manuelle est conseillée.</p>
+      {% endif %}
+      {% else %}
+      <div class="vide-icone" aria-hidden="true">🔍</div>
+      <p class="vide-texte">Le résultat s'affichera ici après la vérification.</p>
+      {% endif %}
+    </aside>
+
+  </div>
+</main>
+
+<footer class="pied">
+  Modèle : régression logistique · 98,7 % de bonnes réponses sur 300 billets de test
+</footer>
+
+</body>
+</html>
